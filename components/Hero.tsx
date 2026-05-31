@@ -3,7 +3,7 @@ import { ServicesMarquee } from "@/components/ServicesMarquee";
 
 function PortraitPlaceholder() {
   return (
-    <div className="mx-auto w-full max-w-[280px] overflow-hidden border border-border bg-background shadow-[5px_5px_0_0_var(--color-shadow-color)] sm:max-w-[320px] md:max-w-[300px] lg:max-w-[340px]">
+    <div className="mx-auto w-full max-w-[280px] overflow-hidden border border-border bg-background shadow-[5px_5px_0_0_var(--color-shadow-color)] sm:max-w-[320px] md:max-w-[300px] lg:max-w-[250px]">
       <div className="relative aspect-[4/5] w-full bg-hairline/40">
         <svg aria-hidden="true" viewBox="0 0 400 500" className="absolute inset-0 h-full w-full text-foreground/20">
           <rect width="400" height="500" fill="none" />
@@ -26,23 +26,20 @@ function PortraitPlaceholder() {
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-heading" className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="grid gap-3 md:grid-cols-12 md:gap-4">
+    <section aria-labelledby="hero-heading" className="mx-auto w-full max-w-6xl py-8">
+      <div className="grid gap-3 md:grid-cols-14 md:gap-4">
         <div className="space-y-4 md:col-span-5 md:row-start-2">
           <p className="type-label-caps md:hidden text-foreground/70">01 — INTRODUCTION</p>
-          <div className="space-y-1 mx-auto w-full max-w-[280px] sm:max-w-[320px] md:mx-0 md:max-w-none">
-            <p className="type-h1 text-foreground">Hamza Tariq</p>
-            <p className="type-label-caps text-foreground/70">PORTFOLIO — v.BETA</p>
-          </div>
+
         </div>
 
-        <div className="space-y-4 md:col-span-7 md:col-start-6 md:row-start-1 md:pt-2">
-          <p className="type-label-caps hidden text-foreground/70 md:block">01 — INTRODUCTION</p>
+        <div className="space-y-4 md:col-span-7 md:col-start-6 md:row-start-1 pt-12">
+          <p className="section-heading hidden text-foreground/70 md:block">01 — INTRODUCTION</p>
           <h1 id="hero-heading" className="type-display-hero text-foreground">
             COMPUTER SCIENTIST
           </h1>
           <div className="hidden h-px bg-hairline md:block" />
-          <div className="flex items-center gap-3 text-foreground/80">
+          <div className="flex items-center gap-3 text-foreground/80 mt-12">
             <p className="type-label-caps whitespace-nowrap text-xs sm:text-sm font-semibold tracking-widest">Providing services in</p>
             <div className="flex-1 min-w-0">
               <ServicesMarquee />
@@ -51,7 +48,13 @@ export function Hero() {
         </div>
 
         <div className="space-y-4 md:col-span-5 md:row-start-1">
-          <PortraitPlaceholder />
+          <div className={"flex flex-col items-center gap-4 md:gap-6 lg:gap-8"}>
+            <PortraitPlaceholder />
+            <div className="space-y-1">
+              <p className="type-h1 text-foreground">Hamza Tariq</p>
+              <p className="type-label-caps text-foreground/70">PORTFOLIO</p>
+            </div>
+          </div>
         </div>
 
         <div className="md:hidden">
