@@ -6,7 +6,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 
 const NAV_ITEMS = [
   { label: "Main", href: "#main" },
-  { label: "Project", href: "#project" },
+  { label: "Projects", href: "#project" },
   { label: "Extra", href: "#extra" },
 ];
 
@@ -69,9 +69,10 @@ export function Navbar() {
         isScrolled ? "is-scrolled bg-background/90 backdrop-blur-md shadow-[0_1px_0_0_var(--color-hairline)]" : "bg-background",
       ].join(" ")}
     >
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-        <a href="#top" className="type-label-caps text-foreground text-base tracking-[0.08em]">
-          HMZ.SOCIAL
+      <div className=" mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+        {/*Logo*/}
+        <a href="#top" className="type-label-caps text-foreground text-2xl tracking-[0.08em]">
+          HMZ<span className="text-border">.</span>SOCIAL
         </a>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
@@ -138,7 +139,7 @@ export function Navbar() {
               ))}
 
               <div className="pt-2">
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center justify-between gap-8">
                   <ThemeToggle />
                   <ButtonPrimary asChild>
                     <a href="#extra" onClick={closeDrawer}>
