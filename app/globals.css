@@ -1,26 +1,169 @@
 @import "tailwindcss";
-
+@custom-variant dark (&:where(.dark, .dark *));
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #262A4A;
+  --primary: #262A4A;
+  --primary-foreground: #ffffff;
+  --accent: #c98300;
+  --accent-foreground: #ffffff;
+  --border: #c98300;
+  --hairline: #e5e5e5;
+  --link: #0000EE;
+  --shadow-color: #000000;
+  --radius: 0px;
+  --font-display-family: "Big Shoulders Display", serif;
+  --font-body-family: "Newsreader", serif;
+  --font-label-family: "Inter", sans-serif;
 }
-
+.dark {
+  --background: #262A4A;
+  --foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #262A4A;
+  --accent: #c98300;
+  --accent-foreground: #ffffff;
+  --border: #c98300;
+  --hairline: rgba(255, 255, 255, 0.15);
+  --link: #0000EE;
+  --shadow-color: #ffffff;
+}
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-hairline: var(--hairline);
+  --color-link: var(--link);
+  --color-shadow-color: var(--shadow-color);
+  --font-display: var(--font-display-family);
+  --font-body: var(--font-body-family);
+  --font-label: var(--font-label-family);
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
 }
-
+html,
+body {
+  min-height: 100%;
+}
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body-family);
+  min-height: 100vh;
+}
+.type-display-hero {
+  font-family: var(--font-display-family);
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+.type-h1 {
+  font-family: var(--font-display-family);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+.type-body-md {
+  font-family: var(--font-body-family);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.75;
+}
+.type-label-caps {
+  font-family: var(--font-label-family);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.story-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 200ms ease, color 200ms ease;
+}
+.story-link:hover,
+.story-link:focus-visible {
+  background-size: 100% 1px;
+  color: var(--foreground);
+}
+.button-primary {
+  align-items: center;
+  background: var(--accent);
+  border-radius: 0;
+  box-shadow: 5px 5px 0 0 var(--shadow-color);
+  color: var(--accent-foreground);
+  display: inline-flex;
+  justify-content: center;
+  padding: 0.875rem 2.25rem;
+  transition: box-shadow 150ms ease, transform 150ms ease;
+}
+.button-primary:hover {
+  box-shadow: 7.5px 7.5px 0 0 var(--shadow-color);
+}
+.button-primary:active {
+  box-shadow: 0 0 0 0 var(--shadow-color);
+  transform: translate(5px, 5px);
+}
+.button-primary:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+.services-marquee {
+  width: 100%;
+}
+.services-marquee__viewport {
+  height: 4.5rem;
+  overflow: hidden;
+}
+.services-marquee__track {
+  display: flex;
+  flex-direction: column;
+}
+.services-marquee__item {
+  align-items: center;
+  color: var(--accent);
+  display: flex;
+  font-family: var(--font-display-family);
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+  font-weight: 400;
+  line-height: 1;
+  min-height: 4.5rem;
+  padding-block: 0.5rem;
+  text-transform: uppercase;
+}
+@media (max-width: 767px) {
+  .services-marquee__viewport {
+    height: 3rem;
+  }
+  .services-marquee__item {
+    font-size: clamp(1.25rem, 5vw, 1.75rem);
+    min-height: 3rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .services-marquee__viewport {
+    height: auto;
+    overflow: visible;
+  }
+
+  .services-marquee__track {
+    gap: 0.5rem;
+  }
+
+  .services-marquee__item--duplicate {
+    display: none;
+  }
 }
