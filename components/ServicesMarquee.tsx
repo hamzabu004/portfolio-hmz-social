@@ -12,8 +12,8 @@ const SERVICES = [
   "Technical Training",
 ];
 
-const DEFAULT_PAUSE_MS = 300;
-const DEFAULT_MOVE_MS = 600;
+const DEFAULT_PAUSE_MS = 1000;
+const DEFAULT_MOVE_MS = 400;
 
 type ServicesMarqueeProps = {
   pauseMs?: number;
